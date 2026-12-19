@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Affiche Airtel - Centre Certifié</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #1a1a1a;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+
+    .viewport-frame {
+      position: relative;
+      width: min(100%, 92dvh);
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      background: #c80000;
+    }
+
+    .poster {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 1080px;
+      transform-origin: top left;
+      transform: scale(var(--scale, 1));
+      background: radial-gradient(circle at 28% 35%, #df0000 0%, #b80000 100%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Logo en haut à gauche */
+    .logo-container {
+      position: absolute;
+      top: 44px;
+      left: 48px;
+      z-index: 5;
+      max-width: 390px;
+    }
+
+    .logo-container img {
+      width: 320px;
+      max-height: 145px;
+      object-fit: contain;
+      display: block;
+      filter: brightness(0) invert(1) drop-shadow(0 0 1px rgba(255, 255, 255, 0.7));
+    }
+
+    .logo-tagline {
+      margin-top: 8px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Titre principal */
+    .headline {
+      position: absolute;
+      top: 295px;
+      left: 44px;
+      z-index: 5;
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.03;
+      text-transform: uppercase;
+      letter-spacing: -1.4px;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Liste à puces */
+    .features {
+      position: absolute;
+      top: 525px;
+      left: 52px;
+      z-index: 5;
+      list-style: none;
+    }
+
+    .features li {
+      position: relative;
+      padding-left: 36px;
+      font-size: 43px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.6px;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .features li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      background-color: #ffffff;
+    }
+
+    /* Sous-slogan */
+    .sub-slogan {
+      position: absolute;
+      top: 718px;
+      left: 44px;
+      z-index: 5;
+      font-size: 35px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Animation d'attention pour les boutons S'ENREGISTRER et SOUMETTRE */
+    @keyframes pulseAttention {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), 0 0 0 0 rgba(255, 255, 255, 0.75);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38), 0 0 0 14px rgba(255, 255, 255, 0);
+      }
+    }
+
+    /* Bouton S'ENREGISTRER sous le sous-slogan */
+    .register-btn {
+      position: absolute;
+      top: 825px;
+      left: 44px;
+      z-index: 6;
+      background-color: #ffffff;
+      color: #b80000;
+      border: 3px solid #ffeaea;
+      border-radius: 12px;
+      padding: 18px 36px;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      animation: pulseAttention 1.8s infinite ease-in-out;
+      transition: background-color 0.15s ease;
+    }
+
+    .register-btn:hover {
+      background-color: #fff2f2;
+    }
+
+    /* Pied de page */
+    .footer-text {
+      position: absolute;
+      bottom: 34px;
+      left: 44px;
+      z-index: 5;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.32;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Cadre téléphone incliné décalé à droite */
+    .phone-frame {
+      position: absolute;
+      right: -25px;
+      top: 255px;
+      width: 520px;
+      height: 870px;
+      border: 6px solid #ffffff;
+      border-radius: 58px;
+      transform: rotate(9deg);
+      z-index: 1;
+    }
+
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      border-radius: 66px;
+    }
+
+    .phone-screen {
+      position: absolute;
+      top: 105px;
+      left: 24px;
+      right: 24px;
+      bottom: 140px;
+      border: 4px solid #ffffff;
+      border-radius: 6px;
+    }
+
+    .phone-title {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .phone-title .city {
+      font-size: 112px;
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow:
+        0 4px 0 rgba(120, 0, 0, 0.45),
+        0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .phone-title .ussd {
+      margin-top: 8px;
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow:
+        0 3px 0 rgba(120, 0, 0, 0.45),
+        0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .phone-button {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 56px;
+      border: 4px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    /* Photo de la fille calée à droite */
+    .girl-photo {
+      position: absolute;
+      right: -45px;
+      bottom: 0;
+      height: 810px;
+      width: auto;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Modale formulaire d'enregistrement */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: radial-gradient(circle at 30% 25%, #e00000 0%, #a80000 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    /* Logo Airtel centré en grand et semi-transparent en arrière-plan */
+    .modal-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82%;
+      max-width: 340px;
+      height: auto;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 0;
+      filter: brightness(0) invert(1);
+    }
+
+    /* Contenu placé devant le filigrane */
+    .modal-card > *:not(.modal-watermark) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Légende libre sans bordure ni fond */
+    .modal-caption {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .modal-card h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1c1c1c;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 15px;
+      border: 2px solid #ffeaea;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #b80000;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      animation: pulseAttention 1.8s infinite ease-in-out;
+    }
+
+    .submit-btn:hover {
+      background: #fff2f2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="viewport-frame" id="frame">
+    <div class="poster" id="poster">
+      <div class="logo-container">
+        <img src="./airtel.png" alt="Logo Airtel">
+        <div class="logo-tagline">moment de partage et de réconfort <br />
+        goma iko nguvu</div>
+      </div>
+
+      <h2 class="headline">
+        <br />tirage au sort
+        <br />Enregistrez
+        <br />votre numéro
+      </h2>
+      <ul class="features">
+        <li>Votre nom complet</li>
+        <li>votre commune</li>
+        <li>Ton numéro Airtel</li>
+      </ul>
+
+      <p class="sub-slogan">
+        Saisissez les informations
+        <br />Et tenter votre chance !
+      </p>
+
+      <button type="button" class="register-btn" id="openRegisterBtn">
+        S'ENREGISTRER
+      </button>
+
+      <div class="footer-text">
+        La participation à ce tirage au sort
+        <br />est totalement gratuite.
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-title">
+            <span class="city">GOMA</span>
+            <span class="ussd">*501#</span>
+          </div>
+        </div>
+        <div class="phone-button"></div>
+      </div>
+
+      <img class="girl-photo" src="./fill.png" alt="Cliente Airtel">
+    </div>
+  </div>
+
+  <!-- Formulaire d'enregistrement -->
+  <div class="modal-backdrop" id="registerModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <img src="./airtel.png" alt="" class="modal-watermark" aria-hidden="true">
+
+      <p class="modal-caption">
+        Veuillez indiquer le nom exact sous lequel votre carte SIM est enregistrée. Une fois le formulaire soumis, vous serez ajouté(e) à un groupe WhatsApp. 
+      </p>
+
+      <h2 id="modalTitle">Enregistrement SIM certifiée</h2>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="fullName">Nom complet</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Ex. Grâce Mukendi" required>
+        </div>
+
+                <div class="form-group">
+          <label for="commune">Commune</label>
+          <select id="commune" name="commune" required>
+            <option value="">Sélectionner...</option>
+            <option value="Commune de Goma">Commune de Goma</option>
+            <option value="Commune de Karisimbi">Commune de Karisimbi</option>
+            <option value="Nyiragongo (périphérie)">Nyiragongo (périphérie)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Numéro de téléphone</label>
+          <input type="tel" id="phone" name="phone" placeholder="Ex. +243 990 000 000" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Soumettre</button>
+      </form>
+    </div>
+  </div>
+
+      <script>
+    // Mets ton numéro WhatsApp au format international (sans +, sans 0 initial, sans espaces)
+    const ADMIN_WHATSAPP_NUMBER = "243000000000";
+
+    const frame = document.getElementById('frame');
+    const poster = document.getElementById('poster');
+
+    function updateScale() {
+      if (!frame || !poster) return;
+      const scale = frame.clientWidth / 1080;
+      poster.style.setProperty('--scale', scale);
+    }
+
+    if (frame && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateScale).observe(frame);
+    }
+    window.addEventListener('resize', updateScale);
+    updateScale();
+
+    const modal = document.getElementById('registerModal');
+    const openBtn = document.getElementById('openRegisterBtn');
+    const form = document.getElementById('registerForm');
+
+    function openModal() {
+      if (!modal) return;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    if (openBtn) {
+      openBtn.addEventListener('click', openModal);
+    }
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const fullName = document.getElementById('fullName')?.value.trim() || '';
+        const commune = document.getElementById('commune')?.value || '';
+        const rawPhone = document.getElementById('phone')?.value.trim() || '';
+        const phone = rawPhone.replace(/[^\d+]/g, '');
+
+        const entry = {
+          fullName,
+          commune,
+          phone,
+          date: new Date().toISOString()
+        };
+
+        try {
+          const saved = JSON.parse(localStorage.getItem('airtel_goma_entries') || '[]');
+          saved.push(entry);
+          localStorage.setItem('airtel_goma_entries', JSON.stringify(saved));
+        } catch (err) {
+          // Ignore si le stockage local est bloqué
+        }
+
+        const message = [
+          'Nouvelle entrée - Centre Certifié Airtel (Goma)',
+          `Nom complet : ${fullName}`,
+          `Commune : ${commune}`,
+          `Numéro de téléphone : ${phone}`,
+          'Action : À ajouter au groupe WhatsApp'
+        ].join('\n');
+
+        const cleanAdmin = ADMIN_WHATSAPP_NUMBER.replace(/\D/g, '');
+        const url = `https://wa.me/${cleanAdmin}?text=${encodeURIComponent(message)}`;
+
+        const popup = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!popup) {
+          window.location.href = url;
+        }
+
+        form.reset();
+        closeModal();
+      });
+    }
+  </script>
+
+
+
+</body>
+</html>
