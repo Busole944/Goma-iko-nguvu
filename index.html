@@ -4,20 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Affiche Airtel - Centre Certifié</title>
+
+  <!-- Open Graph / Aperçu réseaux sociaux & WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Airtel Goma — Goma iko nguvu">
+  <meta property="og:description" content="Affiche officielle et inscription directe sur WhatsApp.">
+  <meta property="og:url" content="https://busole944.github.io/Goma-iko-nguvu/">
+  <meta property="og:image" content="https://busole944.github.io/Goma-iko-nguvu/airtel.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://busole944.github.io/Goma-iko-nguvu/airtel.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    <meta property="og:type" content="website" />
-<meta property="og:title" content="Airtel Goma — Goma iko nguvu" />
-<meta property="og:description" content="Affiche officielle et inscription directe sur WhatsApp." />
-<meta property="og:url" content="https://busole944.github.io/Goma-iko-nguvu/" />
-<meta property="og:image" content="https://busole944.github.io/Goma-iko-nguvu/airtel.png" />
-<meta property="og:image:width" content="1080" />
-<meta property="og:image:height" content="1080" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://busole944.github.io/Goma-iko-nguvu/airtel.png" />
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -312,7 +314,22 @@
       overflow: hidden;
     }
 
-    /* Logo Airtel centré en grand et semi-transparent en arrière-plan */
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+    }
+
     .modal-watermark {
       position: absolute;
       top: 50%;
@@ -327,19 +344,18 @@
       filter: brightness(0) invert(1);
     }
 
-    /* Contenu placé devant le filigrane */
     .modal-card > *:not(.modal-watermark) {
       position: relative;
       z-index: 1;
     }
 
-    /* Légende libre sans bordure ni fond */
     .modal-caption {
       font-size: 13.5px;
       line-height: 1.5;
       color: rgba(255, 255, 255, 0.94);
       margin-bottom: 16px;
       font-weight: 500;
+      padding-right: 28px;
     }
 
     .modal-card h2 {
@@ -409,14 +425,14 @@
     <div class="poster" id="poster">
       <div class="logo-container">
         <img src="./airtel.png" alt="Logo Airtel">
-        <div class="logo-tagline">moment de partage et de réconfort <br />
+        <div class="logo-tagline">moment de partage et de réconfort <br>
         goma iko nguvu</div>
       </div>
 
       <h2 class="headline">
-        <br />tirage au sort
-        <br />Enregistrez
-        <br />votre numéro
+        <br>tirage au sort
+        <br>Enregistrez
+        <br>votre numéro
       </h2>
       <ul class="features">
         <li>Votre nom complet</li>
@@ -426,7 +442,7 @@
 
       <p class="sub-slogan">
         Saisissez les informations
-        <br />Et tenter votre chance !
+        <br>Et tenter votre chance !
       </p>
 
       <button type="button" class="register-btn" id="openRegisterBtn">
@@ -435,7 +451,7 @@
 
       <div class="footer-text">
         La participation à ce tirage au sort
-        <br />est totalement gratuite.
+        <br>est totalement gratuite.
       </div>
 
       <div class="phone-frame">
@@ -455,10 +471,11 @@
   <!-- Formulaire d'enregistrement -->
   <div class="modal-backdrop" id="registerModal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeRegisterBtn" aria-label="Fermer">&times;</button>
       <img src="./airtel.png" alt="" class="modal-watermark" aria-hidden="true">
 
       <p class="modal-caption">
-        Veuillez indiquer le nom exact sous lequel votre carte SIM est enregistrée. Une fois le formulaire soumis, vous serez ajouté(e) à un groupe WhatsApp. 
+        Veuillez indiquer le nom exact sous lequel votre carte SIM est enregistrée. Une fois le formulaire soumis, vous serez ajouté(e) à un groupe WhatsApp.
       </p>
 
       <h2 id="modalTitle">Enregistrement SIM certifiée</h2>
@@ -469,7 +486,7 @@
           <input type="text" id="fullName" name="fullName" placeholder="Ex. Grâce Mukendi" required>
         </div>
 
-                <div class="form-group">
+        <div class="form-group">
           <label for="commune">Commune</label>
           <select id="commune" name="commune" required>
             <option value="">Sélectionner...</option>
@@ -489,9 +506,8 @@
     </div>
   </div>
 
-      <script>
-    // Mets ton numéro WhatsApp au format international (sans +, sans 0 initial, sans espaces)
-    const ADMIN_WHATSAPP_NUMBER = "243000000000";
+  <script>
+    const ADMIN_WHATSAPP_NUMBER = "243801921504";
 
     const frame = document.getElementById('frame');
     const poster = document.getElementById('poster');
@@ -510,6 +526,7 @@
 
     const modal = document.getElementById('registerModal');
     const openBtn = document.getElementById('openRegisterBtn');
+    const closeBtn = document.getElementById('closeRegisterBtn');
     const form = document.getElementById('registerForm');
 
     function openModal() {
@@ -524,9 +541,8 @@
       modal.setAttribute('aria-hidden', 'true');
     }
 
-    if (openBtn) {
-      openBtn.addEventListener('click', openModal);
-    }
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
     if (modal) {
       modal.addEventListener('click', (e) => {
@@ -585,8 +601,6 @@
       });
     }
   </script>
-
-
 
 </body>
 </html>
